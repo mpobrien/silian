@@ -292,7 +292,8 @@ impl Pager {
                     }
 
                     let line_num = self.buffer.current_line() + i + 1;
-                    let (chopped, _has_left, has_right) = Self::chop_line(line, content_width, self.horizontal_offset);
+                    let (chopped, _has_left, has_right) =
+                        Self::chop_line(line, content_width, self.horizontal_offset);
 
                     queue!(
                         stdout,
@@ -319,7 +320,8 @@ impl Pager {
                         break;
                     }
 
-                    let (chopped, _has_left, has_right) = Self::chop_line(line, term_width, self.horizontal_offset);
+                    let (chopped, _has_left, has_right) =
+                        Self::chop_line(line, term_width, self.horizontal_offset);
 
                     queue!(stdout, cursor::MoveTo(0, screen_row), Print(&chopped))?;
 
@@ -367,7 +369,7 @@ impl Pager {
                             queue!(
                                 stdout,
                                 cursor::MoveTo(0, screen_row),
-                                Print(format!("{:>width$} ", "", width = line_num_width)),
+                                Print(format!("{:>width$} ", " ", width = line_num_width)),
                                 Print(wrapped_line)
                             )?;
                         }
